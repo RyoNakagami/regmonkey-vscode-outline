@@ -3,7 +3,7 @@
   "displayName": "regmonkey-outline",
   "publisher": "RyoNak",
   "description": "Visualize the markdown-flavored structure of your active file in a collapsible outline tree.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "resources/icon.png",
   "repository": {
     "type": "git",
