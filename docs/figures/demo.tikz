@@ -1,0 +1,56 @@
+#| mainfont: Noto Sans CJK JP
+\definecolor{navy}{HTML}{0E3666}
+\definecolor{aliceblue}{HTML}{E8F1FE}
+\definecolor{azureblue}{HTML}{428CE6}
+\definecolor{paleskyblue}{HTML}{B4D7FF}
+\definecolor{fontblack}{HTML}{1A1A1A}
+\definecolor{darkgray}{HTML}{575757}
+\definecolor{lightgray}{HTML}{DEDEDE}
+% Illustration for the README: a Python file and the tree the extension shows for it.
+% The tree must match the real parser output for this code.
+\begin{tikzpicture}[
+    >={Latex[length=2.6mm]}, font=\small, line width=0.7pt,
+    every node/.style={text=fontblack},
+    code/.style={anchor=west, inner sep=0pt},
+    num/.style={anchor=east, inner sep=0pt, text=darkgray},
+    item/.style={anchor=west, inner sep=0pt},
+    group/.style={item, font=\small\bfseries, text=navy},
+    info/.style={anchor=east, inner sep=0pt, font=\footnotesize, text=darkgray},
+    title/.style={anchor=west, inner sep=0pt, font=\bfseries, text=navy},
+  ]
+  \fill[white] (-0.4,-7.1) rectangle (17.4,1.2);
+  \draw[navy, fill=white, rounded corners=4pt] (0,-6.7) rectangle (6.6,0.8);
+  \draw[navy, fill=white, rounded corners=4pt] (9.2,-6.7) rectangle (17.0,0.8);
+  \draw[lightgray] (0.02,0) -- (6.58,0) (9.22,0) -- (16.98,0);
+  \node[title] at (9.6,0.4) {FileOutline};
+  \node[title] at (0.4,0.4) {sales.py};
+
+  % the clicked item and the line it jumps to
+  \fill[paleskyblue] (9.3,-5.75) rectangle (16.9,-5.25);
+  \fill[paleskyblue] (0.1,-3.05) rectangle (6.5,-2.55);
+
+  \foreach \n in {1,...,10} { \node[num] at (0.8,{-0.4-0.6*(\n-1)}) {\n}; }
+  \node[code] at (1.2,-0.4) {\texttt{\#~\%\%~[markdown]}};
+  \node[code] at (1.2,-1.0) {\texttt{\#~\#~Sales~EDA}};
+  \node[code] at (1.2,-1.6) {\texttt{\#~\#\#~Data}};
+  \node[code] at (1.2,-2.8) {\texttt{\#~\%\%~Load}};
+  \node[code] at (1.2,-3.4) {\texttt{df~=~load()~~\#~TODO:~cache~this}};
+  \node[code] at (1.2,-4.6) {\texttt{\#~\%\%~Plot}};
+  \node[code] at (1.2,-5.2) {\texttt{\#~FIXME:~add~axis~labels}};
+  \node[code] at (1.2,-5.8) {\texttt{df.plot()}};
+
+  \node[group] at (9.6,-0.4) {TODO};          \node[info] at (16.6,-0.4) {2};
+  \node[item] at (10.2,-0.97) {TODO};         \node[info] at (16.6,-0.97) {1};
+  \node[item] at (10.8,-1.54) {cache this};   \node[info] at (16.6,-1.54) {L6};
+  \node[item] at (10.2,-2.11) {FIXME};        \node[info] at (16.6,-2.11) {1};
+  \node[item] at (10.8,-2.68) {add axis labels}; \node[info] at (16.6,-2.68) {L9};
+  \node[group] at (9.6,-3.25) {Markdown};     \node[info] at (16.6,-3.25) {2};
+  \node[item] at (10.2,-3.82) {Sales EDA};
+  \node[item] at (10.8,-4.39) {Data};
+  \node[group] at (9.6,-4.95) {Python Cells}; \node[info] at (16.6,-4.95) {2};
+  \node[item] at (10.2,-5.5) {Load};
+  \node[item] at (10.2,-6.1) {Plot};
+
+  \draw[->, azureblue] (9.2,-5.5) -- (7.9,-5.5) -- (7.9,-2.8) -- (6.7,-2.8);
+  \node[anchor=south, align=center, font=\footnotesize, text=azureblue] at (7.9,-2.7) {click\\to jump};
+\end{tikzpicture}

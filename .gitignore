@@ -93,3 +93,9 @@ bfg_check_list/
 
 # ---- Repository specific ----
 .outline/
+
+# >>> set-agent-workspace: general >>>
+.steering/*
+!.steering/README.md
+!.steering/templates/
+# <<< set-agent-workspace: general <<<

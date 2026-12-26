@@ -2,6 +2,10 @@
 
 A Visual Studio Code extension that shows the structure of the active file as a collapsible tree in the Explorer sidebar: TODOs, Markdown headings, and code cells, each in its own group.
 
+![Illustration: a Python file on the left and its FileOutline tree on the right, with TODO, Markdown, and Python Cells groups. Clicking the cell "Load" jumps to its line](docs/figures/demo.png)
+
+*Illustration of a Python file and its outline.*
+
 ## Features
 
 - **Outline view**: the **FileOutline** view shows the structure of the active file as a collapsible tree. It is available in two places with the same content: in the Explorer sidebar, and in its own **FileOutline** container in the Activity Bar.
@@ -154,6 +158,16 @@ To use a different key, remove the default binding and add your own:
 
 If your `keybindings.json` already has entries, add these inside the existing `[ ... ]`.
 
+## How It Works
+
+![The extension reads the text of the active editor and your settings, parses the text into an outline, and shows it in the FileOutline view. Clicking an item scrolls the editor, and the export button writes a JSON file](docs/figures/overview.png)
+
+1. When you switch files, edit, or change a setting, the extension parses the text of the active file. After an edit, it waits until you pause for 200 ms.
+2. The parser reads the text line by line and collects TODOs, headings, and cells. It does not run your code and needs no language server.
+3. VS Code shows the result as a tree. If an edit does not change the outline, the tree is not redrawn.
+
+For the details, see [docs/HOW-TO-WORK.md](docs/HOW-TO-WORK.md).
+
 ## Known Issues
 
 - Only ATX-style Markdown headings (lines starting with `#`) are supported.
@@ -195,6 +209,7 @@ Found a bug or have a feature request? Open an issue in the GitHub repository.
 
 Documentation:
 
+- [docs/HOW-TO-WORK.md](docs/HOW-TO-WORK.md): how the extension works internally
 - [docs/justcommand.md](docs/justcommand.md): the `just` commands
 - [docs/LOCAL_TESTING.md](docs/LOCAL_TESTING.md): how to test a change locally
 - [docs/PUBLISH.md](docs/PUBLISH.md): how to release and publish

@@ -1,0 +1,45 @@
+#| mainfont: Noto Sans CJK JP
+\definecolor{navy}{HTML}{0E3666}
+\definecolor{aliceblue}{HTML}{E8F1FE}
+\definecolor{azureblue}{HTML}{428CE6}
+\definecolor{paleskyblue}{HTML}{B4D7FF}
+\definecolor{fontblack}{HTML}{1A1A1A}
+\definecolor{darkgray}{HTML}{575757}
+\begin{tikzpicture}[
+    >={Latex[length=2.6mm]}, font=\small, line width=0.7pt,
+    every node/.style={text=fontblack},
+    block/.style={draw=navy, fill=aliceblue, rounded corners=3pt,
+                  align=center, minimum height=1.2cm, minimum width=3.2cm, inner sep=5pt},
+    accent/.style={block, fill=paleskyblue},
+    ext/.style={block, fill=white},
+    cond/.style={draw=navy, fill=white, diamond, align=center, inner sep=1pt},
+    zone/.style={draw=paleskyblue, fill=none, rounded corners=8pt, inner sep=10pt},
+    zlabel/.style={anchor=south, font=\bfseries, text=navy},
+    sig/.style={font=\footnotesize, text=darkgray, inner sep=2pt, align=center},
+    wire/.style={->, draw=navy},
+  ]
+  \node[ext] (text) at (0,0) {Document text\\split into lines};
+  \node[block] (todos) at (13.4,2.6) {\textbf{parseTodos}\\checklists, keywords};
+  \node[cond] (enabled) at (4.4,0) {Language\\enabled?};
+  \node[cond] (md) at (8.6,0) {Markdown\\family?};
+  \node[block] (mdoc) at (13.4,0) {\textbf{parseMarkdownDocument}\\headings, code chunks};
+  \node[block] (pct) at (13.4,-2.6) {\textbf{parsePercentDocument}\\cells, headings};
+  \node[block] (nest) at (18.8,-1.3) {\textbf{nestHeadings}\\levels to tree};
+  \node[accent] (out) at (23.4,0) {\textbf{Outline}\\todos\\headings\\cells};
+
+  \draw[wire] (text.north) |- (todos.west);
+  \node[sig, anchor=south] at (5.6,2.65) {every language};
+  \draw[wire] (text) -- (enabled);
+  \draw[wire] (enabled) -- (md) node[midway, above, sig] {yes};
+  \draw[wire] (enabled.south) -- ++(0,-0.7) node[below, sig] {no: TODOs only};
+  \draw[wire] (md) -- (mdoc) node[midway, above, sig] {yes};
+  \draw[wire] (md.south) |- (pct.west);
+  \node[sig, anchor=west] at (8.7,-1.9) {no};
+  \draw[wire] (mdoc.east) -| (nest.north);
+  \draw[wire] (pct.east) -| (nest.south);
+  \draw[wire] (nest.east) -| (out.south);
+  \draw[wire] (todos.east) -| (out.north);
+  \begin{scope}[on background layer]
+    \fill[white] (-2.0,-3.6) rectangle (25.4,3.6); % readable on dark themes
+  \end{scope}
+\end{tikzpicture}

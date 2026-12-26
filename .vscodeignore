@@ -25,3 +25,4 @@ resources/icon.svg
 **/.env*
 **/*.gpg
 **/*.pem
+.steering/

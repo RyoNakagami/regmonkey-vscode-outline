@@ -1,0 +1,52 @@
+#| mainfont: Noto Sans CJK JP
+\definecolor{navy}{HTML}{0E3666}
+\definecolor{aliceblue}{HTML}{E8F1FE}
+\definecolor{azureblue}{HTML}{428CE6}
+\definecolor{paleskyblue}{HTML}{B4D7FF}
+\definecolor{fontblack}{HTML}{1A1A1A}
+\definecolor{darkgray}{HTML}{575757}
+\begin{tikzpicture}[
+    >={Latex[length=2.6mm]}, font=\small, line width=0.7pt,
+    every node/.style={text=fontblack},
+    block/.style={draw=navy, fill=aliceblue, rounded corners=3pt,
+                  align=center, minimum height=1.2cm, minimum width=3.2cm, inner sep=5pt},
+    accent/.style={block, fill=paleskyblue},
+    ext/.style={block, fill=white},
+    cond/.style={draw=navy, fill=white, diamond, align=center, inner sep=1pt},
+    zone/.style={draw=paleskyblue, fill=none, rounded corners=8pt, inner sep=10pt},
+    zlabel/.style={anchor=south, font=\bfseries, text=navy},
+    sig/.style={font=\footnotesize, text=darkgray, inner sep=2pt, align=center},
+    wire/.style={->, draw=navy},
+  ]
+  % VS Code side (white), extension side (blue)
+  \node[ext] (editor) at (0,0) {Active editor};
+  \node[ext] (settings) at (0,-2.8) {Settings};
+  \node[accent] (provider) at (6.4,0) {\textbf{OutlineProvider.ts}\\tree data and cache};
+  \node[block] (parser) at (6.4,-2.8) {\textbf{parser.ts}\\text to outline};
+  \node[block] (reveal) at (6.4,2.4) {\textbf{extension.ts}\\revealLine};
+  \node[block] (export) at (11.4,-2.8) {\textbf{extension.ts}\\exportJson\\\textbf{outlineJson.ts}\\toOutlineJson};
+  \node[ext] (view) at (17.4,0) {FileOutline view};
+  \node[ext] (json) at (17.4,-2.8) {JSON file};
+
+  \draw[wire] ([yshift=2mm]editor.east) -- ([yshift=2mm]provider.west) node[pos=0.45, above, sig] {text, events};
+  \draw[wire] (settings.east) -- (2.6,-2.8) |- ([yshift=-3mm]provider.west);
+  \node[sig, anchor=west] at (2.7,-1.6) {languages,\\keywords};
+  \draw[wire] ([xshift=-4mm]provider.south) -- ([xshift=-4mm]parser.north) node[midway, left, sig] {text};
+  \draw[wire] ([xshift=4mm]parser.north) -- ([xshift=4mm]provider.south) node[midway, right, sig] {Outline};
+  \draw[wire] ([yshift=2mm]provider.east) -- ([yshift=2mm]view.west) node[midway, above, sig] {tree items};
+  \draw[wire] ([yshift=-3mm]provider.east) -| ([xshift=-6mm]export.north);
+  \node[sig, anchor=east] at (10.7,-1.0) {Outline};
+  \draw[wire] ([yshift=-3mm]view.west) -| ([xshift=6mm]export.north);
+  \node[sig, anchor=north] at (14.7,-0.35) {export button};
+  \draw[wire] (export.east) -- (json.west) node[midway, above, sig] {write};
+  \draw[wire] (view.north) |- (reveal.east);
+  \node[sig, anchor=south] at (15.5,2.45) {click (line number)};
+  \draw[wire] (reveal.west) -| (editor.north);
+  \node[sig, anchor=south] at (2.0,2.45) {scroll to line};
+
+  \begin{scope}[on background layer]
+    \fill[white] (-2.0,-4.4) rectangle (19.4,4.2); % readable on dark themes
+    \node[zone, fit=(provider)(parser)(reveal)(export)] (z) {};
+  \end{scope}
+  \node[zlabel] at (z.north) {Extension};
+\end{tikzpicture}
