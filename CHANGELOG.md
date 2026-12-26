@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [1.0.1] - 2026-12-27
+
+### Security
+
+- Development dependencies are updated to versions that fix some of the vulnerabilities reported by `npm audit`. They are not part of the published extension, whose behavior is unchanged
+
 ## [1.0.0] - 2026-12-27
 
 ### Added
