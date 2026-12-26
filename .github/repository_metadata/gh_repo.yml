@@ -1,0 +1,18 @@
+meta-data:
+  repository_name: regmonkey-vscode-outline
+  visibility: public
+  org-name: RyoNakagami
+  tag:
+    - vscode
+    - vscode-extension
+    - outline
+    - treeview
+    - markdown
+    - python
+    - r
+    - quarto
+    - typescript
+  description: |
+    A Visual Studio Code extension that shows TODOs, Markdown headings, and code cells of the active file as a collapsible outline tree
+  homepage: null
+  license: mit

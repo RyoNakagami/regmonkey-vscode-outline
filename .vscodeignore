@@ -12,3 +12,17 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+docs/**
+.github/**
+notebooks/**
+vscode-extension-build/**
+.mypy_cache/**
+scripts/**
+justfile
+.outline/**
+resources/icon.svg
+.env*
+**/.env*
+**/*.gpg
+**/*.pem
+.steering/

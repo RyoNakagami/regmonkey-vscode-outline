@@ -1,0 +1,26 @@
+% Block diagram: feedback control loop
+% TODO: add a disturbance input to the plant
+\begin{tikzpicture}[
+  block/.style={draw, rectangle, minimum width=2.4cm, minimum height=1.0cm},
+  sum/.style={draw, circle, inner sep=1.5pt},
+  >=latex,
+]
+  % Nodes
+  \node[sum] (sum) at (0, 0) {$+$};
+  \node[block, right=1.5cm of sum] (controller) {Controller};  % FIXME(ryo): rename to PID
+  \node[block, right=1.5cm of controller] (plant) {Plant};
+  \node[block, below=1.2cm of controller] (sensor) {Sensor};
+
+  % Edges
+  % HACK: manual coordinates until the positioning library is loaded
+  \draw[->] (-1.5, 0) -- node[above] {$r$} (sum);
+  \draw[->] (sum) -- node[above] {$e$} (controller);
+  \draw[->] (controller) -- node[above] {$u$} (plant);
+  \draw[->] (plant) -- node[above] {$y$} ++(2.5, 0);
+  \draw[->] (plant.east) ++(1.0, 0) |- (sensor);
+  \draw[->] (sensor) -| node[pos=0.9, left] {$-$} (sum);
+
+  % - [ ] add a legend
+  % - [x] choose arrow tips (checked, so not listed)
+  \node[below=0.2cm of sensor] {todo list};  % not listed: "todo" here is node text, not a comment keyword
+\end{tikzpicture}

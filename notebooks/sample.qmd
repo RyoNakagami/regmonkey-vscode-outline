@@ -1,0 +1,33 @@
+---
+title: "Sales EDA"
+# a YAML comment, not a heading
+format: html
+---
+
+# Sales EDA
+
+Hypothesis: weekend sales are higher than weekday sales.
+
+TODO: add the data source
+
+## Data
+
+```{python}
+#| label: build-frame
+# a comment inside a chunk, not a heading
+import random
+
+rng = random.Random(42)  # FIXME: seed from params
+```
+
+## Aggregation
+
+```{r}
+summary(cars)
+```
+
+```python
+## a non-executable block: neither a heading nor a cell
+```
+
+<!-- TODO: write the conclusion -->

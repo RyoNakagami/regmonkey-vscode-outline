@@ -1,0 +1,52 @@
+#| mainfont: Noto Sans CJK JP
+\definecolor{navy}{HTML}{0E3666}
+\definecolor{aliceblue}{HTML}{E8F1FE}
+\definecolor{azureblue}{HTML}{428CE6}
+\definecolor{paleskyblue}{HTML}{B4D7FF}
+\definecolor{fontblack}{HTML}{1A1A1A}
+\definecolor{darkgray}{HTML}{575757}
+\begin{tikzpicture}[
+    >={Latex[length=2.6mm]}, font=\small, line width=0.7pt,
+    every node/.style={text=fontblack},
+    block/.style={draw=navy, fill=aliceblue, rounded corners=3pt,
+                  align=center, minimum height=1.2cm, minimum width=3.2cm, inner sep=5pt},
+    accent/.style={block, fill=paleskyblue},
+    ext/.style={block, fill=white},
+    cond/.style={draw=navy, fill=white, diamond, align=center, inner sep=1pt},
+    zone/.style={draw=paleskyblue, fill=none, rounded corners=8pt, inner sep=10pt},
+    zlabel/.style={anchor=south, font=\bfseries, text=navy},
+    sig/.style={font=\footnotesize, text=darkgray, inner sep=2pt, align=center},
+    wire/.style={->, draw=navy},
+  ]
+  \node[ext] (switch) at (0,3.0) {Active editor\\changed};
+  \node[ext] (edit) at (0,0) {Text edited};
+  \node[ext] (conf) at (0,-2.2) {Settings changed};
+  \node[block] (wait) at (4.8,0) {Wait until 200 ms\\without edits};
+  \node[cond] (same) at (9.2,0) {Outline same\\as shown?};
+  \node[block] (load) at (4.8,-2.2) {Reload settings,\\clear cache};
+  \node[accent] (refresh) at (13.8,0) {\textbf{refresh()}\\fires change event};
+  \node[ext] (tree) at (19.0,0) {VS Code\\tree view};
+  \node[block] (children) at (19.0,-4.6) {\textbf{getChildren()}\\builds groups};
+  \node[block] (parse) at (13.8,-4.6) {\textbf{parse()}\\checks cache};
+  \node[block] (outline) at (7.8,-4.6) {\textbf{parseOutline()}\\reads all lines};
+
+  \draw[wire] (switch.east) -| (refresh.north);
+  \draw[wire] (edit) -- (wait);
+  \draw[wire] (wait) -- (same);
+  \draw[wire] (same) -- (refresh) node[midway, above, sig] {no};
+  \draw[wire] (same.north) -- ++(0,0.5) node[above, sig] {yes: keep the tree};
+  \draw[wire] (conf) -- (load);
+  \draw[wire] (load.east) -| (refresh.south);
+  \draw[wire] (refresh) -- (tree) node[midway, above, sig] {notify};
+  \draw[wire] (tree) -- (children) node[midway, right, sig] {asks for\\items};
+  \draw[wire] (children) -- (parse);
+  \draw[wire] (parse) -- (outline) node[midway, above, sig] {cache miss};
+
+  \begin{scope}[on background layer]
+    \fill[white] (-2.4,-5.9) rectangle (21.4,4.9); % readable on dark themes
+    \node[zone, fit=(switch)(edit)(conf)(load)(refresh)] (z1) {};
+    \node[zone, fit=(children)(parse)(outline)] (z2) {};
+  \end{scope}
+  \node[zlabel] at (z1.north) {1. Notify: something may have changed};
+  \node[zlabel, anchor=east] at ([xshift=-2mm]z2.west) {2. Pull: compute the tree};
+\end{tikzpicture}
